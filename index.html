@@ -219,8 +219,8 @@ button{
 <label>Pengawas Langsir</label>
 <select id="pengawas">
     <option value="">Pilih Pengawas</option>
-    <option value="Akhirudin A. KS Bji">Akhirudin A. KS Bji</option>
-    <option value="Bambang A. Spv PerKa Bji">Bambang A. Spv PerKa Bji</option>
+    <option value="Akhirudin Akabar, KS Bji">Akhirudin A. KS Bji</option>
+    <option value="Rahman Hidayat, Spv PerKa Bji">Bambang A. Spv PerKa Bji</option>
 </select>
 
 <label>Nomor KA</label>
@@ -242,8 +242,9 @@ button{
 
 <label>Pola Gerakan Langsiran</label>
 <select id="polaLangsir">
-    <option value="III-II">III-II</option>
-    <option value="III-I">III-I</option>
+    <option value="IV-III">IV-III</option>
+    <option value="IV-II">IV-II</option>
+    <option value="IV-I">IV-I</option>
 </select>
 
 <label>Cuaca</label>
@@ -429,17 +430,24 @@ function generateReport(){
 
     let urutanLangsir='';
 
-    if(polaLangsir==='III-II'){
+    if(polaLangsir==='IV-III'){
 
         urutanLangsir=
-`- Dari Jalur III ke Jalur II Melalui wesel 5 dan 6 (Arah Merapi)
-- Dari Jalur II Ke Jalur III Melalui wesel 2, 1 dan 4 (Arah Muaralawai)`;
+`- Dari Jalur IV ke Jalur III Melalui wesel 7 dan 8 (Arah Merapi)
+- Dari Jalur III Ke Jalur IV Melalui wesel 2, 3 dan 5 (Arah Muaralawai)`;
 
     }else{
+        if(polaLangsir==='IV-I'){
 
         urutanLangsir=
-`- Dari Jalur III ke Jalur I Melalui wesel 5 dan 6 (Arah Merapi)
-- Dari Jalur I Ke Jalur III Melalui wesel 1, 2 dan 4 (Arah Muaralawai)`;
+`- Dari Jalur IV ke Jalur II Melalui wesel 7, 8 dan 9 (Arah Merapi)
+- Dari Jalur III Ke Jalur IV Melalui wesel 1, 2, 3 dan 5 (Arah Muaralawai)`;
+
+    }else{
+        if(polaLangsir==='IV-I'){
+        urutanLangsir=
+`- Dari Jalur IV ke Jalur I Melalui wesel 7, 8, 9 dan 6 (Arah Merapi)
+- Dari Jalur I Ke Jalur IV Melalui wesel 4, 1, 2, 3 dan 5 (Arah Muaralawai)`;
 
     }
 
