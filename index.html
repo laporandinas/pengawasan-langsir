@@ -387,7 +387,12 @@ function generateReport(){
 
     const tanggalInput=document.getElementById('tanggal').value;
 
-    const dateObj=new Date(tanggalInput);
+if(!tanggalInput){
+    alert("Hari / Tanggal belum dipilih");
+    return;
+}
+
+const dateObj=new Date(tanggalInput);
 
     const hariList=[
         'Minggu','Senin','Selasa','Rabu',
@@ -430,23 +435,23 @@ function generateReport(){
 
     let urutanLangsir='';
 
-if (polaLangsir==='IV-III') {
+if(polaLangsir==='IV-III'){
 
-    urutanLangsir =
+    urutanLangsir=
 `- Dari Jalur IV ke Jalur III Melalui wesel 7 dan 8 (Arah Merapi)
-- Dari Jalur III Ke Jalur IV Melalui wesel 2, 3 dan 5 (Arah Muaralawai)`;
+- Dari Jalur III ke Jalur IV Melalui wesel 2, 3 dan 5 (Arah Muaralawai)`;
 
-} else if (polaLangsir==='IV-II') {
+}else if(polaLangsir==='IV-II'){
 
-    urutanLangsir =
+    urutanLangsir=
 `- Dari Jalur IV ke Jalur II Melalui wesel 7, 8 dan 9 (Arah Merapi)
-- Dari Jalur II Ke Jalur IV Melalui wesel 1, 2, 3 dan 5 (Arah Muaralawai)`;
+- Dari Jalur II ke Jalur IV Melalui wesel 1, 2, 3 dan 5 (Arah Muaralawai)`;
 
-} else if (polaLangsir==='IV-I') {
+}else if(polaLangsir==='IV-I'){
 
-    urutanLangsir =
+    urutanLangsir=
 `- Dari Jalur IV ke Jalur I Melalui wesel 7, 8, 9 dan 6 (Arah Merapi)
-- Dari Jalur I Ke Jalur IV Melalui wesel 4, 1, 2, 3 dan 5 (Arah Muaralawai)`;
+- Dari Jalur I ke Jalur IV Melalui wesel 4, 1, 2, 3 dan 5 (Arah Muaralawai)`;
 
 }
 
@@ -467,7 +472,7 @@ ${hari}/ ${tanggal}
 2. Percobaan HT
 - Dilakukan dengan hasil: Baik
 
-3. Pelaksananan perintah langsir:
+3. Pelaksanaan perintah langsir:
 - Sesuai PER.U/KL.104/IV/1/KA-2018 (langsir menggunakan HT)
 
 4. Tunjuk dan sebut
@@ -585,8 +590,8 @@ function sendWhatsApp(){
 
     const text=document.getElementById('output').textContent;
 
-    location.href =
-https://api.whatsapp.com/send?text=${encodeURIComponent(text)};
+   window.location.href=https://wa.me/?text=${encodeURIComponent(text)};
+    
     );
 
 }
