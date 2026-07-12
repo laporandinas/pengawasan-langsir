@@ -430,26 +430,25 @@ function generateReport(){
 
     let urutanLangsir='';
 
-    if(polaLangsir==='IV-III'){
+if (polaLangsir==='IV-III') {
 
-        urutanLangsir=
+    urutanLangsir =
 `- Dari Jalur IV ke Jalur III Melalui wesel 7 dan 8 (Arah Merapi)
 - Dari Jalur III Ke Jalur IV Melalui wesel 2, 3 dan 5 (Arah Muaralawai)`;
 
-    }else{
-        if(polaLangsir==='IV-I'){
+} else if (polaLangsir==='IV-II') {
 
-        urutanLangsir=
+    urutanLangsir =
 `- Dari Jalur IV ke Jalur II Melalui wesel 7, 8 dan 9 (Arah Merapi)
-- Dari Jalur III Ke Jalur IV Melalui wesel 1, 2, 3 dan 5 (Arah Muaralawai)`;
+- Dari Jalur II Ke Jalur IV Melalui wesel 1, 2, 3 dan 5 (Arah Muaralawai)`;
 
-    }else{
-        if(polaLangsir==='IV-I'){
-        urutanLangsir=
+} else if (polaLangsir==='IV-I') {
+
+    urutanLangsir =
 `- Dari Jalur IV ke Jalur I Melalui wesel 7, 8, 9 dan 6 (Arah Merapi)
 - Dari Jalur I Ke Jalur IV Melalui wesel 4, 1, 2, 3 dan 5 (Arah Muaralawai)`;
 
-    }
+}
 
 const report=
 `*Pengawasan Langsir Stasiun Banjarsari*
@@ -586,9 +585,8 @@ function sendWhatsApp(){
 
     const text=document.getElementById('output').textContent;
 
-    window.open(
+    window.location.href =
         `https://wa.me/?text=${encodeURIComponent(text)}`,
-        '_blank'
     );
 
 }
